@@ -37,9 +37,9 @@ jobs:
           --build-arg SKIP_TESTS=true
           --cache-from=docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-api:builder
 
-      - name: tag & push ai-reviewer-api to git container registry
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        run: docker tag ai-reviewer-api:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-api:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-api:builder
+  #    - name: tag & push ai-reviewer-api to git container registry
+  #      if: github.event.pull_request.head.repo.full_name == github.repository
+  #      run: docker tag ai-reviewer-api:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-api:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-api:builder
 
   ai-reviewer-mock-api-gcr:
     name: Ai Reviewer Mock Api GCR
@@ -69,9 +69,9 @@ jobs:
           --build-arg SKIP_TESTS=true
           --cache-from=docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-mock-api:builder
 
-      - name: tag & push ai-reviewer-mock-api to git container registry
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        run: docker tag ai-reviewer-mock-api:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-mock-api:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-mock-api:builder
+  #    - name: tag & push ai-reviewer-mock-api to git container registry
+  #      if: github.event.pull_request.head.repo.full_name == github.repository
+  #      run: docker tag ai-reviewer-mock-api:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-mock-api:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-mock-api:builder
 
   ai-reviewer-admin-gcr:
     name: Ai Reviewer Admin GCR
@@ -96,36 +96,36 @@ jobs:
           -t ai-reviewer-admin:builder
           --cache-from=docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-admin:builder
 
-      - name: tag & push ai-reviewer-admin to git container registry
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        run: docker tag ai-reviewer-admin:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-admin:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-admin:builder
+  #    - name: tag & push ai-reviewer-admin to git container registry
+  #      if: github.event.pull_request.head.repo.full_name == github.repository
+  #      run: docker tag ai-reviewer-admin:builder docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-admin:builder && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-reviewer-admin:builder
 
-  ai-keycloak-config-gcr:
-    name: Ai-Keycloack Config GCR
-    runs-on: ubuntu-latest
-    steps:
-      - name: Pull Git repo.
-        uses: actions/checkout@v4
+  #ai-keycloak-config-gcr:
+  #  name: Ai-Keycloack Config GCR
+  #  runs-on: ubuntu-latest
+  #  steps:
+  #    - name: Pull Git repo.
+  #      uses: actions/checkout@v4
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v1
-        with:
-          registry: docker.pkg.github.com
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+  #    - name: Login to Docker Hub
+  #      uses: docker/login-action@v1
+  #     with:
+  #        registry: docker.pkg.github.com
+  #        username: ${{ github.repository_owner }}
+  #        password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Pull ai-reviewer-api-builder
-        run: docker pull docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo || true
+  #   - name: Pull ai-reviewer-api-builder
+  #      run: docker pull docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo || true
 
-      - name: Pull ai-reviewer-api-builder
-        run: docker build ./infrastructure/keycloak
-          -t ai-keycloak-config:demo
-          --build-arg KEYCLOAK_URL=http://keycloak:8080
-          --cache-from=docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo
+  #    - name: Pull ai-reviewer-api-builder
+  #      run: docker build ./infrastructure/keycloak
+  #        -t ai-keycloak-config:demo
+  #        --build-arg KEYCLOAK_URL=http://keycloak:8080
+  #        --cache-from=docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo
 
-      - name: tag & push ai-keycloak-config to git container registry
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        run: docker tag ai-keycloak-config:demo docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo
+     # - name: tag & push ai-keycloak-config to git container registry
+     #   if: github.event.pull_request.head.repo.full_name == github.repository
+     #   run: docker tag ai-keycloak-config:demo docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo && docker push docker.pkg.github.com/$GITHUB_REPOSITORY/ai-keycloak-config:demo
 
 #  cucumber-tests:
 #    name: Runs cucumber-tests
