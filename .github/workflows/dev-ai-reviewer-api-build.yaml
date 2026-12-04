@@ -1,5 +1,6 @@
 name: Build AI Reviewer API Docker Image and Push to Openshift Image Registry
-
+permissions:
+  contents: write
 on:
   schedule:
     - cron: "0 0 * */3 *"
@@ -40,7 +41,6 @@ jobs:
           image-ref: jag-ai-reviewer-ai-reviewer-api
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
