@@ -14,7 +14,10 @@
         </layout>
     </appender>
     <!--Splunk-->
-    <if condition='isDefined("SPLUNK_URL")'>
+    <condition class="ch.qos.logback.core.boolex.ExpressionPropertyCondition">
+        <expression>isDefined("SPLUNK_URL")</expression>
+    </condition>
+    <if>
         <then>
             <appender name="splunk" class="com.splunk.logging.HttpEventCollectorLogbackAppender">
                 <url>${SPLUNK_URL}</url>
